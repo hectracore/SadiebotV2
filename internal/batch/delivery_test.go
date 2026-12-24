@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/itsafxal/AutoFilter-Go/internal/batch"
+	"github.com/hectracore/SadiebotV2/internal/batch"
 )
 
 func TestFormatDeliveryStartedText(t *testing.T) {
