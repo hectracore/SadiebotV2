@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
-	"github.com/itsafxal/AutoFilter-Go/internal/search"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/search"
 )
 
 type mockSearchService struct {
