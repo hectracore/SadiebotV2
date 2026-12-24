@@ -3,7 +3,7 @@ package broadcast
 import (
 	"testing"
 
-	coreBroadcast "github.com/itsafxal/AutoFilter-Go/internal/broadcast"
+	coreBroadcast "github.com/hectracore/SadiebotV2/internal/broadcast"
 )
 
 func TestParseBroadcastArgs(t *testing.T) {
