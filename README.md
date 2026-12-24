@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="AutoFilter-Go Header Banner" width="100%" />
+<img src="assets/banner.svg" alt="SadiebotV2 Header Banner" width="100%" />
 
-# AutoFilter-Go
+# SadiebotV2
 
 ### Enterprise-Grade Telegram MTProto Media Indexer & Auto-Filter Engine
 
@@ -31,9 +31,9 @@
 
 ## 📌 Project Overview
 
-**AutoFilter-Go** is a high-concurrency, enterprise-grade Telegram bot engineered in Go. Powered by the native [Gogram MTProto](https://github.com/AmarnathCJD/gogram) framework (`github.com/amarnathcjd/gogram/telegram` v1.7.71), it bridges the gap between massive cloud media archives and instant client delivery.
+**SadiebotV2** is a high-concurrency, enterprise-grade Telegram bot engineered in Go. Powered by the native [Gogram MTProto](https://github.com/AmarnathCJD/gogram) framework (`github.com/amarnathcjd/gogram/telegram` v1.7.71), it bridges the gap between massive cloud media archives and instant client delivery.
 
-Traditional Telegram search bots suffer from HTTP webhook rate limits, excessive MongoDB round-trips, slow query responses, and single-point-of-failure storage bottlenecks. **AutoFilter-Go** solves this with a **sharded dual-database architecture**:
+Traditional Telegram search bots suffer from HTTP webhook rate limits, excessive MongoDB round-trips, slow query responses, and single-point-of-failure storage bottlenecks. **SadiebotV2** solves this with a **sharded dual-database architecture**:
 1. **Authoritative Cloud Persistence**: High-volume MongoDB clusters cleanly partition volatile user state from media archives, distributing hundreds of thousands of files across round-robin balanced shards (`DB2` and `DB3`).
 2. **Sub-Millisecond Runtime Caching**: A 100% pure-Go, CGO-free SQLite engine (`modernc.org/sqlite`) running in Write-Ahead Logging (`WAL`) mode provides sub-millisecond full-text searches, fuzzy tokenization, and instantaneous pre-write deduplication.
 3. **Native MTProto Delivery**: Direct MTProto binary connections resolve Bot API `file_id` strings without external HTTP API hops, supporting protected content delivery (`NoForwards`), inline pagination with Telegram Premium custom emojis, and built-in HTTP streaming with byte-range video seeking (RFC 7233).
@@ -63,7 +63,7 @@ Traditional Telegram search bots suffer from HTTP webhook rate limits, excessive
 
 ## 🛠️ Technology Stack
 
-AutoFilter-Go is built with modern, battle-tested Go dependencies:
+SadiebotV2 is built with modern, battle-tested Go dependencies:
 
 - **Language Runtime**: [Go 1.25+](https://go.dev/) (Statically compiled with `CGO_ENABLED=0`, `-trimpath`, `-ldflags="-w -s"`).
 - **Telegram MTProto Framework**: [`github.com/amarnathcjd/gogram`](https://github.com/amarnathcjd/gogram) `v1.7.71` (Pure Go Telegram MTProto client).
@@ -76,7 +76,7 @@ AutoFilter-Go is built with modern, battle-tested Go dependencies:
 
 ## 🏗️ System Architecture
 
-AutoFilter-Go coordinates four specialized operational layers:
+SadiebotV2 coordinates four specialized operational layers:
 
 ```mermaid
 flowchart TD
@@ -138,7 +138,7 @@ flowchart TD
 The codebase is organized into modular packages adhering to standard Go project conventions:
 
 ```text
-AutoFilter-Go/
+SadiebotV2/
 ├── cmd/
 │   └── bot/                     # Application entrypoint & signal orchestration
 │       └── main.go              # Runtime tuning, plugin registration, main()
@@ -186,7 +186,7 @@ AutoFilter-Go/
 ├── docs/                        # In-depth architectural, deployment, and technical guides
 ├── docker-compose.yml           # Production Docker Compose specification with volume persistence
 ├── Dockerfile                   # Hardened multi-stage CGO-free build (non-root botuser)
-├── go.mod                       # Go module declaration (github.com/itsafxal/AutoFilter-Go)
+├── go.mod                       # Go module declaration (github.com/hectracore/SadiebotV2)
 └── README.md                    # Repository documentation and user manual
 ```
 
@@ -343,7 +343,7 @@ All **53 commands** are compiled into the binary, verified at startup, and prote
 
 ### 📢 Fast Broadcast System
 
-AutoFilter-Go incorporates a high-performance, asynchronous broadcast engine ([`internal/broadcast`](internal/broadcast/service.go), [`plugins/broadcast`](plugins/broadcast/broadcast.go)) engineered to broadcast announcements, media, and updates to thousands of users and groups concurrently without exceeding Telegram rate limits or exhausting system RAM.
+SadiebotV2 incorporates a high-performance, asynchronous broadcast engine ([`internal/broadcast`](internal/broadcast/service.go), [`plugins/broadcast`](plugins/broadcast/broadcast.go)) engineered to broadcast announcements, media, and updates to thousands of users and groups concurrently without exceeding Telegram rate limits or exhausting system RAM.
 
 #### 1. System Overview & Bounded Concurrency
 - **Asynchronous Worker Pool**: Delivery is driven by a concurrent worker pool bounded by `BROADCAST_CONCURRENCY` (default: `10`, range: `1`–`50`). Goroutines concurrently pull recipient IDs from a shared producer channel.
@@ -441,7 +441,7 @@ The engine cancels the worker pool context, shuts down cursor streaming, waits f
 
 ### 👤 User Information System
 
-AutoFilter-Go provides a modern, unified information system ([`plugins/info`](plugins/info/info.go)) that consolidates all user, chat, group, and identifier inspection into a single, comprehensive command: `/info`. The redundant `/id` command has been fully retired and its functionality integrated into `/info`.
+SadiebotV2 provides a modern, unified information system ([`plugins/info`](plugins/info/info.go)) that consolidates all user, chat, group, and identifier inspection into a single, comprehensive command: `/info`. The redundant `/id` command has been fully retired and its functionality integrated into `/info`.
 
 #### 1. Command Overview & Lookup Methods
 The `/info` command supports three flexible lookup strategies with automated input validation:
@@ -483,7 +483,7 @@ When executed in a group or supergroup, `/info` automatically enriches the card 
 - **Clean Text Fallback**: If the user has no profile photo, privacy restrictions prevent access, or download fails, falls back cleanly to a text-based card.
 
 #### 5. Telegram Data Centre (DC) Information
-AutoFilter-Go strictly avoids guessing or fabricating DC IDs:
+SadiebotV2 strictly avoids guessing or fabricating DC IDs:
 - **Profile Photo DC**: Extracted directly from profile photo file metadata (`userPhoto.DcID()`), explicitly identified as `📍 Profile Photo DC: DC <X>`.
 - **Bot Session DC**: Extracted from the bot's active MTProto connection (`client.GetDC()`), explicitly identified as `📍 Bot Session DC: DC <Y>`.
 - **Integrity**: Account DCs are never assumed to match profile photo DCs; network fields are omitted when not reliably exposed.
@@ -514,7 +514,7 @@ Every information card includes interactive, actionable inline buttons:
 
 ### 🎉 Bot Welcome & Lifecycle System
 
-AutoFilter-Go includes an automated, reliable Bot Lifecycle and Notification Engine ([`plugins/lifecycle`](plugins/lifecycle/lifecycle.go)) that manages group membership events, welcomes new communities, registers users and groups into MongoDB, and notifies administrators of key lifecycle changes.
+SadiebotV2 includes an automated, reliable Bot Lifecycle and Notification Engine ([`plugins/lifecycle`](plugins/lifecycle/lifecycle.go)) that manages group membership events, welcomes new communities, registers users and groups into MongoDB, and notifies administrators of key lifecycle changes.
 
 #### 1. Automatic Group Registration
 - **Event Detection**: Seamlessly detects when the bot is added to supergroups/channels (`ParticipantUpdate`) or basic groups (`MessageActionChatAddUser`).
@@ -581,13 +581,13 @@ Authorized administrators can manage connected groups remotely:
 | :--- | :---: | :--- |
 | `ENABLE_GROUP_WELCOME` | `true` | Toggle automatic group welcome message upon addition |
 | `WELCOME_DELETE_DELAY` | `0` *(disabled)* | Duration before welcome banner is auto-deleted (e.g. `5m`, `15m`, `1h`) |
-| `REPO_URL` | `https://github.com/itsafxal/AutoFilter-Go` | Official repository link bound to welcome buttons |
+| `REPO_URL` | `https://github.com/hectracore/SadiebotV2` | Official repository link bound to welcome buttons |
 
 ---
 
 ### 📦 Named Batch Management System
 
-AutoFilter-Go features an enterprise-grade **Named Batch Management System** ([`plugins/batch`](plugins/batch/batch.go), [`internal/batch`](internal/batch/service.go)) that allows users to assemble, organize, and share sequential collections of heterogeneous content (movies, series episodes, music albums, documents, voice notes, and text messages) through a single shareable Telegram deep link.
+SadiebotV2 features an enterprise-grade **Named Batch Management System** ([`plugins/batch`](plugins/batch/batch.go), [`internal/batch`](internal/batch/service.go)) that allows users to assemble, organize, and share sequential collections of heterogeneous content (movies, series episodes, music albums, documents, voice notes, and text messages) through a single shareable Telegram deep link.
 
 The Batch System implements the **exact same dual-persistence and startup synchronization lifecycle** as Global Filters:
 - **Authoritative Cloud Persistence**: Batch headers and sequential items are stored in primary MongoDB (`DATABASE_URI`) within `batch_metadata` and `batch_items` collections.
@@ -760,7 +760,7 @@ BROADCAST_CONCURRENCY=10
 # ==============================================================================
 ENABLE_GROUP_WELCOME=true
 WELCOME_DELETE_DELAY=0
-REPO_URL=https://github.com/itsafxal/AutoFilter-Go
+REPO_URL=https://github.com/hectracore/SadiebotV2
 
 # ==============================================================================
 # VPS RUNTIME TUNING (Prevents VPS OOM-Kills on 1GB RAM)
@@ -778,33 +778,33 @@ MAX_MEMORY_MB=512
 
 ### Option 1: Docker (Recommended)
 
-AutoFilter-Go provides a minimal, secure multi-stage Docker build running as an unprivileged user (`botuser` UID `10001`):
+SadiebotV2 provides a minimal, secure multi-stage Docker build running as an unprivileged user (`botuser` UID `10001`):
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/itsafxal/AutoFilter-Go.git
-cd AutoFilter-Go
+git clone https://github.com/hectracore/SadiebotV2.git
+cd SadiebotV2
 
 # 2. Configure environment
 cp .env.example .env
 nano .env
 
 # 3. Build Docker image
-docker build -t autofilter-go:latest .
+docker build -t SadiebotV2:latest .
 
 # 4. Run container with persistent data volume
 docker run -d \
-  --name autofilter-go \
+  --name SadiebotV2 \
   --restart unless-stopped \
   --env-file .env \
   -e SESSION_PATH=/app/data/bot.session \
   -e SQLITE_DB_PATH=/app/data/media.sqlite3 \
   -v autofilter_data:/app/data \
   -p 8080:8080 \
-  autofilter-go:latest
+  SadiebotV2:latest
 
 # 5. Tail container logs
-docker logs -f autofilter-go
+docker logs -f SadiebotV2
 ```
 
 ---
@@ -841,16 +841,16 @@ echo 'export PATH=$PATH:/usr/local/go/bin' >> ~/.bashrc
 source ~/.bashrc
 
 # 2. Clone and compile
-git clone https://github.com/itsafxal/AutoFilter-Go.git /opt/autofilter-go
-cd /opt/autofilter-go
+git clone https://github.com/hectracore/SadiebotV2.git /opt/SadiebotV2
+cd /opt/SadiebotV2
 cp .env.example .env
 nano .env
-go build -trimpath -ldflags="-w -s" -o /opt/autofilter-go/autofilter-go ./cmd/bot
+go build -trimpath -ldflags="-w -s" -o /opt/SadiebotV2/SadiebotV2 ./cmd/bot
 
 # 3. Setup systemd service
 sudo cp docs/DEPLOYMENT.md /tmp/ # Refer to systemd unit file in docs/DEPLOYMENT.md
 sudo systemctl daemon-reload
-sudo systemctl enable --now autofilter-go
+sudo systemctl enable --now SadiebotV2
 ```
 
 > 📖 **Full Instructions**: For Caddy/Nginx reverse proxy configs with automated SSL, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
@@ -893,7 +893,7 @@ sudo systemctl enable --now autofilter-go
 
 ## 🧩 Compile-Time Plugin System
 
-AutoFilter-Go uses a compile-time plugin registry (`internal/plugins`):
+SadiebotV2 uses a compile-time plugin registry (`internal/plugins`):
 - **Zero Runtime Reflection**: Strong typing with direct event dispatching.
 - **Dependency Injection**: Every plugin receives `*plugins.AppContext` containing database managers, config, loggers, and services.
 
@@ -905,7 +905,7 @@ package myplugin
 
 import (
     "github.com/amarnathcjd/gogram/telegram"
-    "github.com/itsafxal/AutoFilter-Go/internal/plugins"
+    "github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 type Plugin struct {
@@ -926,7 +926,7 @@ func (p *Plugin) Commands() []plugins.CommandDefinition {
             Usage:       "/hello",
             Category:    "General",
             Handler: func(m *telegram.NewMessage) error {
-                _, err := m.Reply("👋 Hello from AutoFilter-Go!")
+                _, err := m.Reply("👋 Hello from SadiebotV2!")
                 return err
             },
         },
@@ -945,7 +945,7 @@ application.RegisterPlugins(
 3. Build and test:
 ```bash
 go vet ./...
-go build -o ./bin/autofilter-go ./cmd/bot
+go build -o ./bin/SadiebotV2 ./cmd/bot
 ```
 
 > 📖 **Plugin Guide**: For callback handlers, channel filters, and stateful sessions, see [docs/PLUGINS.md](docs/PLUGINS.md).
@@ -954,7 +954,7 @@ go build -o ./bin/autofilter-go ./cmd/bot
 
 ## 🧪 Development, Testing & Verification
 
-AutoFilter-Go contains comprehensive unit and integration tests.
+SadiebotV2 contains comprehensive unit and integration tests.
 
 ### Run Verification Suite
 ```bash
@@ -968,7 +968,7 @@ go vet ./...
 go test -v ./internal/config ./internal/commands ./internal/delivery ./plugins/cmds ./plugins/ping
 
 # 4. Build standalone binary
-go build -trimpath -ldflags="-w -s" -o ./bin/autofilter-go ./cmd/bot
+go build -trimpath -ldflags="-w -s" -o ./bin/SadiebotV2 ./cmd/bot
 ```
 
 > 📖 **Troubleshooting**: Having issues with FloodWait, MongoDB timeouts, or port collisions? Check [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
