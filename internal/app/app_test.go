@@ -4,12 +4,12 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
-	"github.com/itsafxal/AutoFilter-Go/internal/logging"
-	"github.com/itsafxal/AutoFilter-Go/plugins/cmds"
-	"github.com/itsafxal/AutoFilter-Go/plugins/info"
-	"github.com/itsafxal/AutoFilter-Go/plugins/ping"
-	"github.com/itsafxal/AutoFilter-Go/plugins/start"
+	"github.com/hectracore/SadiebotV2/internal/config"
+	"github.com/hectracore/SadiebotV2/internal/logging"
+	"github.com/hectracore/SadiebotV2/plugins/cmds"
+	"github.com/hectracore/SadiebotV2/plugins/info"
+	"github.com/hectracore/SadiebotV2/plugins/ping"
+	"github.com/hectracore/SadiebotV2/plugins/start"
 )
 
 func TestApp_Lifecycle(t *testing.T) {
