@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
+	"github.com/hectracore/SadiebotV2/internal/config"
 )
 
 // Service coordinates Force Subscribe configuration, caching, join request events,
