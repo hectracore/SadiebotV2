@@ -8,9 +8,9 @@ import (
 	"time"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	coreAutoDel "github.com/itsafxal/AutoFilter-Go/internal/autodelete"
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	coreAutoDel "github.com/hectracore/SadiebotV2/internal/autodelete"
+	"github.com/hectracore/SadiebotV2/internal/config"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 type mockAutoDeleteService struct {
