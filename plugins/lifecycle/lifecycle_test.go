@@ -5,8 +5,8 @@ import (
 	"testing"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/config"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 func TestFormatGroupWelcomeText(t *testing.T) {
@@ -38,7 +38,7 @@ func TestFormatGroupWelcomeText(t *testing.T) {
 }
 
 func TestBuildGroupWelcomeKeyboard(t *testing.T) {
-	kb := BuildGroupWelcomeKeyboard("AutoFilterBot", "https://github.com/itsafxal/AutoFilter-Go")
+	kb := BuildGroupWelcomeKeyboard("AutoFilterBot", "https://github.com/hectracore/SadiebotV2")
 	if kb == nil || len(kb.Rows) != 2 {
 		t.Fatalf("expected 2 keyboard rows, got %v", kb)
 	}
