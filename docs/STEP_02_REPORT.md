@@ -2,9 +2,9 @@
 
 ## 1. Executive Summary
 
-This report documents the design, implementation, and verification of **Step 2: Existing MongoDB + Temporary SQL Architecture** for the `MYTGBOTZ` Telegram bot project.
+This report documents the design, implementation, and verification of **Step 2: Existing MongoDB + Temporary SQL Architecture** for the `SearchBot` Telegram bot project.
 
-In this step, `MYTGBOTZ` establishes a dual-database storage and caching tier that preserves full backwards compatibility with the existing `TGxCyberBot` database while providing high-speed in-process caching for search queries:
+In this step, `SearchBot` establishes a dual-database storage and caching tier that preserves full backwards compatibility with the existing `TGxCyberBot` database while providing high-speed in-process caching for search queries:
 1. **Primary Authoritative Database (MongoDB)**: Connects to the existing MongoDB database without schema resets, drops, or destructive migrations. It preserves all existing media documents, file IDs, search metadata, and user/group collections.
 2. **Temporary SQL Cache (SQLite)**: A high-performance, ephemeral query cache built with pure Go (`modernc.org/sqlite`, CGO-free). It is initialized on application startup by streaming media records from MongoDB in configurable batches, applying WAL journal mode, and tracking sync state idempotently. Partially synchronized data is never exposed.
 3. **Application Integration**: Wired cleanly into `internal/app/app.go` with startup sync orchestration and graceful termination hooks. The `/start` command registers active users and groups in MongoDB.
@@ -88,31 +88,31 @@ The following files constitute the Step 2 database architecture:
 
 | Path | Purpose / Responsibility |
 | :--- | :--- |
-| [`internal/config/config.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/config/config.go) | Added database environment variables (`DatabaseURI`, `DatabaseName`, `CollectionName`, `DatabaseURI2`, `DatabaseURI3`, `SQLiteDBPath`, `SyncBatchSize`), `HasDatabase()`, and `MaskURI()`. |
-| [`internal/config/config_test.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/config/config_test.go) | Added unit tests verifying database configuration loading, defaults, and `MaskURI()` credential sanitization. |
-| [`internal/database/mongodb/models.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/database/mongodb/models.go) | Authoritative BSON struct definitions for `User`, `Group`, `MediaDoc`, `BanStatus`, and `ChatStatus` matching existing MongoDB documents. |
-| [`internal/database/mongodb/client.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/database/mongodb/client.go) | Connection pool manager for MongoDB, connection health checks, multi-cluster fallback (`client2`, `client3`), and clean disconnect. |
-| [`internal/database/mongodb/repository.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/database/mongodb/repository.go) | Non-destructive data access interfaces and implementations: `UserRepository`, `GroupRepository`, and `MediaRepository` (with cursor streaming). |
-| [`internal/database/mongodb/models_test.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/database/mongodb/models_test.go) | Unit tests verifying BSON marshaling/unmarshaling compatibility against authoritative field names. |
-| [`internal/database/sql/db.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/database/sql/db.go) | SQLite connection manager with WAL pragmas, connection pooling, and lifecycle management. |
-| [`internal/database/sql/schema.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/database/sql/schema.go) | Schema initialization for `media` and `sync_metadata` tables, along with search indexes. |
-| [`internal/database/sql/sync.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/database/sql/sync.go) | Startup synchronization engine with batching, progress logging, idempotency checks, and rollback safety. |
-| [`internal/database/sql/repository.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/database/sql/repository.go) | SQL media repository providing indexed file lookups (`GetFileDetails`, `Count`) and search groundwork. |
-| [`internal/database/sql/db_test.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/database/sql/db_test.go) | Comprehensive unit tests for schema creation, pragmas, sync idempotency, deduplication (`INSERT OR REPLACE`), and atomic rollbacks. |
-| [`internal/database/manager.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/database/manager.go) | Unified `DatabaseManager` coordinating MongoDB connection, SQLite cache initialization, and startup synchronization. |
-| [`internal/database/manager_test.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/database/manager_test.go) | Lifecycle unit test verifying database manager lifecycle and initialization safety. |
-| [`internal/plugins/plugin.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/plugins/plugin.go) | Wired `DatabaseManager` into the shared `AppContext` container. |
-| [`internal/app/app.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/app/app.go) | Integrated database initialization before Telegram bot polling, with graceful shutdown closing both database handles on `SIGINT`/`SIGTERM`. |
-| [`plugins/start/start.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/plugins/start/start.go) | Updated `/start` command to register active users into MongoDB `users` collection and group metadata into `groups` collection. |
-| [`.env.example`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/.env.example) | Updated with complete database configuration documentation and placeholders. |
-| [`README.md`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/README.md) | Documented the dual-database architecture, SQLite tuning, startup sync workflow, and environment configuration. |
-| [`docs/STEP_02_REPORT.md`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/docs/STEP_02_REPORT.md) | This verification report. |
+| [`internal/config/config.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/config/config.go) | Added database environment variables (`DatabaseURI`, `DatabaseName`, `CollectionName`, `DatabaseURI2`, `DatabaseURI3`, `SQLiteDBPath`, `SyncBatchSize`), `HasDatabase()`, and `MaskURI()`. |
+| [`internal/config/config_test.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/config/config_test.go) | Added unit tests verifying database configuration loading, defaults, and `MaskURI()` credential sanitization. |
+| [`internal/database/mongodb/models.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/database/mongodb/models.go) | Authoritative BSON struct definitions for `User`, `Group`, `MediaDoc`, `BanStatus`, and `ChatStatus` matching existing MongoDB documents. |
+| [`internal/database/mongodb/client.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/database/mongodb/client.go) | Connection pool manager for MongoDB, connection health checks, multi-cluster fallback (`client2`, `client3`), and clean disconnect. |
+| [`internal/database/mongodb/repository.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/database/mongodb/repository.go) | Non-destructive data access interfaces and implementations: `UserRepository`, `GroupRepository`, and `MediaRepository` (with cursor streaming). |
+| [`internal/database/mongodb/models_test.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/database/mongodb/models_test.go) | Unit tests verifying BSON marshaling/unmarshaling compatibility against authoritative field names. |
+| [`internal/database/sql/db.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/database/sql/db.go) | SQLite connection manager with WAL pragmas, connection pooling, and lifecycle management. |
+| [`internal/database/sql/schema.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/database/sql/schema.go) | Schema initialization for `media` and `sync_metadata` tables, along with search indexes. |
+| [`internal/database/sql/sync.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/database/sql/sync.go) | Startup synchronization engine with batching, progress logging, idempotency checks, and rollback safety. |
+| [`internal/database/sql/repository.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/database/sql/repository.go) | SQL media repository providing indexed file lookups (`GetFileDetails`, `Count`) and search groundwork. |
+| [`internal/database/sql/db_test.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/database/sql/db_test.go) | Comprehensive unit tests for schema creation, pragmas, sync idempotency, deduplication (`INSERT OR REPLACE`), and atomic rollbacks. |
+| [`internal/database/manager.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/database/manager.go) | Unified `DatabaseManager` coordinating MongoDB connection, SQLite cache initialization, and startup synchronization. |
+| [`internal/database/manager_test.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/database/manager_test.go) | Lifecycle unit test verifying database manager lifecycle and initialization safety. |
+| [`internal/plugins/plugin.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/plugins/plugin.go) | Wired `DatabaseManager` into the shared `AppContext` container. |
+| [`internal/app/app.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/app/app.go) | Integrated database initialization before Telegram bot polling, with graceful shutdown closing both database handles on `SIGINT`/`SIGTERM`. |
+| [`plugins/start/start.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/plugins/start/start.go) | Updated `/start` command to register active users into MongoDB `users` collection and group metadata into `groups` collection. |
+| [`.env.example`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/.env.example) | Updated with complete database configuration documentation and placeholders. |
+| [`README.md`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/README.md) | Documented the dual-database architecture, SQLite tuning, startup sync workflow, and environment configuration. |
+| [`docs/STEP_02_REPORT.md`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/docs/STEP_02_REPORT.md) | This verification report. |
 
 ---
 
 ## 5. Verification Results
 
-All verification checks were run from the project root (`c:\Users\Afsal\Desktop\Sargamify\MYTGBOTZ`).
+All verification checks were run from the project root (`c:\Users\muzxfir\Desktop\Sargamify\SearchBot`).
 
 ### Check 1: Code Formatting (`gofmt -l .`)
 ```
@@ -132,22 +132,22 @@ Status: PASS
 ```
 Command: go test ./...
 Output:
-?   	github.com/itsafxal/MYTGBOTZ/cmd/bot	[no test files]
-ok  	github.com/itsafxal/MYTGBOTZ/internal/app	2.723s
-ok  	github.com/itsafxal/MYTGBOTZ/internal/commands	(cached)
-ok  	github.com/itsafxal/MYTGBOTZ/internal/config	1.328s
-ok  	github.com/itsafxal/MYTGBOTZ/internal/database	3.288s
-ok  	github.com/itsafxal/MYTGBOTZ/internal/database/mongodb	2.646s
-ok  	github.com/itsafxal/MYTGBOTZ/internal/database/sql	2.846s
-ok  	github.com/itsafxal/MYTGBOTZ/internal/logging	2.651s
-ok  	github.com/itsafxal/MYTGBOTZ/internal/plugins	2.719s
-?   	github.com/itsafxal/MYTGBOTZ/internal/telegram	[no test files]
-ok  	github.com/itsafxal/MYTGBOTZ/plugins/cmds	2.713s
-ok  	github.com/itsafxal/MYTGBOTZ/plugins/id	2.678s
-ok  	github.com/itsafxal/MYTGBOTZ/plugins/info	2.738s
-ok  	github.com/itsafxal/MYTGBOTZ/plugins/ping	2.985s
-ok  	github.com/itsafxal/MYTGBOTZ/plugins/start	3.211s
-ok  	github.com/itsafxal/MYTGBOTZ/tests	1.917s
+?   	github.com/hectracore/SearchBot/cmd/bot	[no test files]
+ok  	github.com/hectracore/SearchBot/internal/app	2.723s
+ok  	github.com/hectracore/SearchBot/internal/commands	(cached)
+ok  	github.com/hectracore/SearchBot/internal/config	1.328s
+ok  	github.com/hectracore/SearchBot/internal/database	3.288s
+ok  	github.com/hectracore/SearchBot/internal/database/mongodb	2.646s
+ok  	github.com/hectracore/SearchBot/internal/database/sql	2.846s
+ok  	github.com/hectracore/SearchBot/internal/logging	2.651s
+ok  	github.com/hectracore/SearchBot/internal/plugins	2.719s
+?   	github.com/hectracore/SearchBot/internal/telegram	[no test files]
+ok  	github.com/hectracore/SearchBot/plugins/cmds	2.713s
+ok  	github.com/hectracore/SearchBot/plugins/id	2.678s
+ok  	github.com/hectracore/SearchBot/plugins/info	2.738s
+ok  	github.com/hectracore/SearchBot/plugins/ping	2.985s
+ok  	github.com/hectracore/SearchBot/plugins/start	3.211s
+ok  	github.com/hectracore/SearchBot/tests	1.917s
 
 Result: 16 packages evaluated, 33/33 unit & integration tests PASSED.
 Status: PASS
