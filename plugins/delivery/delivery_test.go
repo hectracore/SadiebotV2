@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	deliveryCore "github.com/itsafxal/AutoFilter-Go/internal/delivery"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	deliveryCore "github.com/hectracore/SadiebotV2/internal/delivery"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 // mockDeliveryService implements deliveryCore.MediaDeliveryService for plugin unit testing.
