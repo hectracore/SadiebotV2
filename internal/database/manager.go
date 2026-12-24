@@ -7,9 +7,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
-	"github.com/itsafxal/AutoFilter-Go/internal/database/mongodb"
-	"github.com/itsafxal/AutoFilter-Go/internal/database/sql"
+	"github.com/hectracore/SadiebotV2/internal/config"
+	"github.com/hectracore/SadiebotV2/internal/database/mongodb"
+	"github.com/hectracore/SadiebotV2/internal/database/sql"
 	"go.mongodb.org/mongo-driver/mongo"
 )
 
