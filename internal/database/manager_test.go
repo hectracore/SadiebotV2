@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
-	"github.com/itsafxal/AutoFilter-Go/internal/database/mongodb"
+	"github.com/hectracore/SadiebotV2/internal/config"
+	"github.com/hectracore/SadiebotV2/internal/database/mongodb"
 )
 
 func newTestLogger() *slog.Logger {
