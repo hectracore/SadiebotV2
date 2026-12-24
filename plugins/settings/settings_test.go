@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
-	appSettings "github.com/itsafxal/AutoFilter-Go/internal/settings"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
+	appSettings "github.com/hectracore/SadiebotV2/internal/settings"
 )
 
 func TestSettingsPlugin_Metadata(t *testing.T) {
