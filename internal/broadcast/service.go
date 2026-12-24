@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/database"
+	"github.com/hectracore/SadiebotV2/internal/database"
 )
 
 // recipientItem is a decoded recipient ID from database cursors.
