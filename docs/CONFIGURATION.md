@@ -188,5 +188,5 @@ Essential configuration parameters for deployment on budget VPS instances (1GBâ€
 | :--- | :---: | :---: | :--- | :--- |
 | `ENABLE_GROUP_WELCOME` | No | `true` | When `true`, automatically sends a text welcome banner when added to a new group. | `true` |
 | `WELCOME_DELETE_DELAY` | No | `0` *(disabled)* | Duration before the group welcome banner is automatically deleted (also supports `GROUP_WELCOME_AUTO_DELETE`). | `5m` |
-| `REPO_URL` | No | `https://github.com/itsafxal/AutoFilter-Go` | Official repository or source code link bound to welcome banner buttons (also supports `SOURCE_CODE_URL`). | `https://github.com/itsafxal/AutoFilter-Go` |
+| `REPO_URL` | No | `https://github.com/hectracore/SadiebotV2` | Official repository or source code link bound to welcome banner buttons (also supports `SOURCE_CODE_URL`). | `https://github.com/hectracore/SadiebotV2` |
 
