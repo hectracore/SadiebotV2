@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
+	"github.com/hectracore/SadiebotV2/internal/config"
 )
 
 func TestNewLogger_Levels(t *testing.T) {
