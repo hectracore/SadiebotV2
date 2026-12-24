@@ -6,8 +6,8 @@ import (
 	"testing"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/commands"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/commands"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 func TestStartPlugin_Metadata(t *testing.T) {
