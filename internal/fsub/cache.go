@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/itsafxal/AutoFilter-Go/internal/cache"
+	"github.com/hectracore/SadiebotV2/internal/cache"
 )
 
 const maxMembershipCacheEntries = 20000
