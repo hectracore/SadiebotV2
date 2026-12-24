@@ -8,8 +8,8 @@ import (
 	"time"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/fsub"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/fsub"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 // Plugin implements the Force Subscribe management plugin and join request listener.
