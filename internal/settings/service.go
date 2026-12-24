@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/itsafxal/SadiebotV2/internal/cache"
-	"github.com/itsafxal/SadiebotV2/internal/database/mongodb"
+	"github.com/hectracore/SadiebotV2/internal/cache"
+	"github.com/hectracore/SadiebotV2/internal/database/mongodb"
 )
 
 const (
