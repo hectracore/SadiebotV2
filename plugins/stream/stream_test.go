@@ -6,8 +6,8 @@ import (
 	"time"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/config"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 func TestStreamPlugin_Registration(t *testing.T) {
