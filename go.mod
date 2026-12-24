@@ -1,4 +1,4 @@
-module github.com/itsafxal/AutoFilter-Go
+module github.com/hectracore/SadiebotV2
 
 go 1.25.0
 
