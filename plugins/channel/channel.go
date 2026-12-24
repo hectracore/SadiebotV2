@@ -9,9 +9,9 @@ import (
 
 	"github.com/amarnathcjd/gogram/telegram"
 	"github.com/dustin/go-humanize"
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
-	"github.com/itsafxal/AutoFilter-Go/internal/database/mongodb"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/config"
+	"github.com/hectracore/SadiebotV2/internal/database/mongodb"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 // Plugin handles live channel media indexing from configured channels.
