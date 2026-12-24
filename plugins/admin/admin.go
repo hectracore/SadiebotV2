@@ -9,11 +9,11 @@ import (
 	"time"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/cache"
-	"github.com/itsafxal/AutoFilter-Go/internal/commands"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
-	"github.com/itsafxal/AutoFilter-Go/internal/search"
-	"github.com/itsafxal/AutoFilter-Go/plugins/channel"
+	"github.com/hectracore/SadiebotV2/internal/cache"
+	"github.com/hectracore/SadiebotV2/internal/commands"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/search"
+	"github.com/hectracore/SadiebotV2/plugins/channel"
 )
 
 // Plugin implements essential moderation, database cleanup, and utility commands
