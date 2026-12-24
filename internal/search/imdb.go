@@ -12,7 +12,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/itsafxal/AutoFilter-Go/internal/cache"
+	"github.com/hectracore/SadiebotV2/internal/cache"
 )
 
 const defaultIMDbBaseURL = "https://v3.sg.media-imdb.com/suggestion"
@@ -81,7 +81,7 @@ func (s *imdbSuggester) SuggestTitles(ctx context.Context, rawQuery string, limi
 	if err != nil {
 		return nil
 	}
-	req.Header.Set("User-Agent", "Mozilla/5.0 (compatible; AutoFilter-Go/1.0)")
+	req.Header.Set("User-Agent", "Mozilla/5.0 (compatible; SadiebotV2/1.0)")
 	req.Header.Set("Accept", "application/json")
 
 	resp, err := s.client.Do(req)
