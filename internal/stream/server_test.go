@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/delivery"
+	"github.com/hectracore/SadiebotV2/internal/delivery"
 )
 
 type mockMediaProvider struct {
