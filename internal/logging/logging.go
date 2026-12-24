@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
+	"github.com/hectracore/SadiebotV2/internal/config"
 )
 
 // NewLogger creates a new structured logger writing to the specified writer.
