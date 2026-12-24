@@ -3,7 +3,7 @@ package admin
 import (
 	"testing"
 
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 func TestAdminPlugin_Metadata(t *testing.T) {
