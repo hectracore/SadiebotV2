@@ -1,6 +1,6 @@
-# AutoFilter-Go Troubleshooting & Diagnostic Guide
+# SadiebotV2 Troubleshooting & Diagnostic Guide
 
-This guide helps you identify, diagnose, and resolve common issues encountered while deploying or running **AutoFilter-Go**.
+This guide helps you identify, diagnose, and resolve common issues encountered while deploying or running **SadiebotV2**.
 
 ---
 
@@ -28,7 +28,7 @@ This guide helps you identify, diagnose, and resolve common issues encountered w
    ```bash
    # Test loading locally
    set -a; source .env; set +a
-   ./autofilter-go
+   ./SadiebotV2
    ```
 
 ### Issue: `configuration error: API_ID must be a positive integer`
@@ -50,7 +50,7 @@ This guide helps you identify, diagnose, and resolve common issues encountered w
 ### Issue: `FLOOD_WAIT_X: A wait of X seconds is required`
 **Cause**: Telegram has rate-limited your bot due to excessive API requests in a short duration (e.g., during aggressive bulk indexing).
 **Solution**:
-- AutoFilter-Go automatically handles flood waits with exponential backoff.
+- SadiebotV2 automatically handles flood waits with exponential backoff.
 - When running bulk indexing (`/index` or `/indexlink`), avoid running multiple concurrent indexing operations across massive channels.
 
 ---
@@ -78,9 +78,9 @@ This guide helps you identify, diagnose, and resolve common issues encountered w
 **Solution**:
 1. Verify no multiple instances of the bot are running against the same SQLite file:
    ```bash
-   pgrep -a autofilter-go
+   pgrep -a SadiebotV2
    ```
-2. AutoFilter-Go automatically configures SQLite in `WAL` mode with a `busy_timeout = 5000ms`. If you see locks, run the `/vacuum` command to compact WAL logs.
+2. SadiebotV2 automatically configures SQLite in `WAL` mode with a `busy_timeout = 5000ms`. If you see locks, run the `/vacuum` command to compact WAL logs.
 
 ### Issue: SQLite Sync takes too much memory during startup
 **Cause**: Attempting to synchronize hundreds of thousands of documents with a huge batch size on a low-RAM VPS.
@@ -132,7 +132,7 @@ This guide helps you identify, diagnose, and resolve common issues encountered w
 
 ### Issue: Video streaming does not seek or stalls in browser/VLC
 **Cause**: Reverse proxy is buffering byte-range requests.
-**Solution**: If using Nginx, ensure `proxy_buffering off;` is set in your server block. See [docs/DEPLOYMENT.md](file:///c:/Users/Afsal/OneDrive/Desktop/AutoFilter-Go/docs/DEPLOYMENT.md).
+**Solution**: If using Nginx, ensure `proxy_buffering off;` is set in your server block. See [docs/DEPLOYMENT.md](file:///c:/Users/muzxfir/OneDrive/Desktop/SadiebotV2/docs/DEPLOYMENT.md).
 
 ---
 
@@ -143,11 +143,11 @@ This guide helps you identify, diagnose, and resolve common issues encountered w
 **Solution**: In your `docker run` or `docker compose` configuration, ensure `SESSION_PATH` and `SQLITE_DB_PATH` point to `/app/data/`, and mount a persistent volume to `/app/data/`:
 ```bash
 docker run -d \
-  --name autofilter-go \
+  --name SadiebotV2 \
   -v autofilter_data:/app/data \
   -e SESSION_PATH=/app/data/bot.session \
   -e SQLITE_DB_PATH=/app/data/media.sqlite3 \
-  autofilter-go:latest
+  SadiebotV2:latest
 ```
 
 ---
