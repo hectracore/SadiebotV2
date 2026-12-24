@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hectacore/SadiebotV2/internal/database/mongodb"
+	"github.com/hectracore/SadiebotV2/internal/database/mongodb"
 )
 
 // Syncer handles runtime synchronization from authoritative MongoDB collections into local SQLite.
