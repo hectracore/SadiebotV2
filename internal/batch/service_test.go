@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/itsafxal/AutoFilter-Go/internal/batch"
+	"github.com/hectracore/SadiebotV2/internal/batch"
 	_ "modernc.org/sqlite"
 )
 
