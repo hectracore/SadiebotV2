@@ -11,12 +11,12 @@ import (
 	"time"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/autodelete"
-	"github.com/itsafxal/AutoFilter-Go/internal/cache"
-	"github.com/itsafxal/AutoFilter-Go/internal/delivery"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
-	"github.com/itsafxal/AutoFilter-Go/internal/search"
-	"github.com/itsafxal/AutoFilter-Go/internal/settings"
+	"github.com/hectracore/SadiebotV2/internal/autodelete"
+	"github.com/hectracore/SadiebotV2/internal/cache"
+	"github.com/hectracore/SadiebotV2/internal/delivery"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/search"
+	"github.com/hectracore/SadiebotV2/internal/settings"
 )
 
 var reCustomEmojiTag = regexp.MustCompile(`(?i)</?emoji[^>]*>`)
