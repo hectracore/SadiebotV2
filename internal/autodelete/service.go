@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
+	"github.com/hectracore/SadiebotV2/internal/config"
 	"go.mongodb.org/mongo-driver/mongo"
 )
 
