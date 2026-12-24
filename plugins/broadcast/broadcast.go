@@ -7,8 +7,8 @@ import (
 	"strings"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	coreBroadcast "github.com/itsafxal/AutoFilter-Go/internal/broadcast"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	coreBroadcast "github.com/hectracore/SadiebotV2/internal/broadcast"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 // Plugin implements administrative broadcast commands and callbacks.
