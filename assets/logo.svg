@@ -30,23 +30,23 @@
   <!-- Filter Funnel & Lightning / Search Icon -->
   <g filter="url(#glow)">
     <!-- Stylized Funnel -->
-    <path d="M55 60 L145 60 L115 102 L115 142 L85 152 L85 102 Z" 
+    <path d="" 
           fill="none" 
           stroke="url(#glowGrad)" 
-          stroke-width="7" 
+          stroke-width="0" 
           stroke-linecap="round" 
           stroke-linejoin="round" />
     
     <!-- Central Fast Energy Bolt -->
     <path d="M104 70 L88 96 L102 96 L96 125 L116 98 L102 98 Z" 
           fill="#38bdf8">
-      <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.8;1;0.8" dur="120s" repeatCount="indefinite" />
     </path>
     
     <!-- Modern Tech Nodes -->
     <circle cx="55" cy="60" r="4" fill="#38bdf8" />
-    <circle cx="145" cy="60" r="4" fill="#38bdf8" />
-    <circle cx="100" cy="155" r="3" fill="#818cf8" />
+    <circle cx="55" cy="60" r="4" fill="#38bdf8" />
+    <circle cx="55" cy="60" r="4" fill="#38bdf8" />
   </g>
 </svg>
 
