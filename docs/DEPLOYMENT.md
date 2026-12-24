@@ -34,7 +34,7 @@ Before deploying, ensure you have gathered the following:
 
 ### Step 1: Clone Repository
 ```bash
-git clone https://github.com/itsafxal/AutoFilter-Go.git
+git clone https://github.com/hectracore/SadiebotV2.git
 cd AutoFilter-Go
 ```
 
@@ -170,7 +170,7 @@ sudo adduser --system --group --no-create-home --home /opt/autofilter-go botuser
 
 ### Step 4: Clone & Build
 ```bash
-sudo git clone https://github.com/itsafxal/AutoFilter-Go.git /opt/autofilter-go
+sudo git clone https://github.com/hectracore/SadiebotV2.git /opt/autofilter-go
 cd /opt/autofilter-go
 sudo cp .env.example .env
 sudo nano .env # Fill in your credentials
