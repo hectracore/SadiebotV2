@@ -10,8 +10,8 @@ import (
 	"time"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/commands"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/commands"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 // Plugin implements the /info and /about command plugin.
@@ -376,7 +376,7 @@ func (p *Plugin) handleAbout(m *telegram.NewMessage) error {
 			"‣ ʟɪʙʀᴀʀʏ : <a href='https://www.gogram.sbs/'>Gogram MTProto</a>\n"+
 			"‣ ʟᴀɴɢᴜᴀɢᴇ : <a href='https://go.dev/'>Go</a>\n"+
 			"‣ ᴅᴀᴛᴀ ʙᴀsᴇ : <a href='https://www.mongodb.com/'>ᴍᴏɴɢᴏ ᴅʙ & SQLite</a>\n"+
-			"‣ ʙᴏᴛ sᴇʀᴠᴇʀ : <a href='https://t.me/quickfastt'>ǫᴜɪᴄᴋ ꜰᴀsᴛ</a></b></blockquote>",
+			"‣ ʙᴏᴛ sᴇʀᴠᴇʀ : <a href='https://t.me/trazinoxbots'>trazinox</a></b></blockquote>",
 		botUsername,
 		botName,
 		tgSettings,
