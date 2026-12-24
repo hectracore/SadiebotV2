@@ -10,12 +10,12 @@ import (
 	"testing"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
-	"github.com/itsafxal/AutoFilter-Go/internal/database"
-	"github.com/itsafxal/AutoFilter-Go/internal/gfilter"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
-	"github.com/itsafxal/AutoFilter-Go/internal/search"
-	"github.com/itsafxal/AutoFilter-Go/internal/settings"
+	"github.com/hectracore/SadiebotV2/internal/config"
+	"github.com/hectracore/SadiebotV2/internal/database"
+	"github.com/hectracore/SadiebotV2/internal/gfilter"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/search"
+	"github.com/hectracore/SadiebotV2/internal/settings"
 )
 
 func TestAutofilterPlugin_Structure(t *testing.T) {
