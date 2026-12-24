@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 // CategoryMeta describes a command category and its UI properties.
