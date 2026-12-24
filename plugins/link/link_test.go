@@ -3,7 +3,7 @@ package link
 import (
 	"testing"
 
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 func TestLinkPlugin_Metadata(t *testing.T) {
