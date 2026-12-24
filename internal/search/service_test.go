@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
-	"github.com/itsafxal/AutoFilter-Go/internal/database"
+	"github.com/hectracore/SadiebotV2/internal/config"
+	"github.com/hectracore/SadiebotV2/internal/database"
 )
 
 func setupTestDB(t *testing.T) (*database.DatabaseManager, *Service) {
