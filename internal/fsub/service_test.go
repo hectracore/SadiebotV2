@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
+	"github.com/hectracore/SadiebotV2/internal/config"
 )
 
 func newTestService() *Service {
