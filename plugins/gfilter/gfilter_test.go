@@ -6,9 +6,9 @@ import (
 	"testing"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
-	coreGFilter "github.com/itsafxal/AutoFilter-Go/internal/gfilter"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/config"
+	coreGFilter "github.com/hectracore/SadiebotV2/internal/gfilter"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 type mockGFilterService struct {
