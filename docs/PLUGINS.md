@@ -104,7 +104,7 @@ package echo
 import (
     "strings"
     "github.com/amarnathcjd/gogram/telegram"
-    "github.com/itsafxal/AutoFilter-Go/internal/plugins"
+    "github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 type Plugin struct {
@@ -148,7 +148,7 @@ Open `cmd/bot/main.go` and import your package:
 ```go
 import (
     // ... existing imports ...
-    "github.com/itsafxal/AutoFilter-Go/plugins/echo"
+    "github.com/hectracore/SadiebotV2/plugins/echo"
 )
 ```
 
