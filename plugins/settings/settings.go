@@ -7,9 +7,9 @@ import (
 	"strings"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
-	"github.com/itsafxal/AutoFilter-Go/internal/search"
-	appSettings "github.com/itsafxal/AutoFilter-Go/internal/settings"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/search"
+	appSettings "github.com/hectracore/SadiebotV2/internal/settings"
 )
 
 // Plugin implements /settings (per-group display & search preferences) and /adminsettings (runtime toggles).
