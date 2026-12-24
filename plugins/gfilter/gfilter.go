@@ -9,9 +9,9 @@ import (
 	"time"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/commands"
-	coreGFilter "github.com/itsafxal/AutoFilter-Go/internal/gfilter"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/commands"
+	coreGFilter "github.com/hectracore/SadiebotV2/internal/gfilter"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 const (
