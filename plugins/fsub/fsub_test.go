@@ -5,9 +5,9 @@ import (
 	"log/slog"
 	"testing"
 
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
-	fsubCore "github.com/itsafxal/AutoFilter-Go/internal/fsub"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/config"
+	fsubCore "github.com/hectracore/SadiebotV2/internal/fsub"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 func TestFSubPluginRegistration(t *testing.T) {
