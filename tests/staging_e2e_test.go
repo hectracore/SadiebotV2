@@ -9,13 +9,13 @@ import (
 	"time"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/app"
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
-	deliveryCore "github.com/itsafxal/AutoFilter-Go/internal/delivery"
-	"github.com/itsafxal/AutoFilter-Go/internal/logging"
-	"github.com/itsafxal/AutoFilter-Go/internal/search"
-	"github.com/itsafxal/AutoFilter-Go/plugins/autofilter"
-	"github.com/itsafxal/AutoFilter-Go/plugins/delivery"
+	"github.com/hectracore/SadiebotV2/internal/app"
+	"github.com/hectracore/SadiebotV2/internal/config"
+	deliveryCore "github.com/hectracore/SadiebotV2/internal/delivery"
+	"github.com/hectracore/SadiebotV2/internal/logging"
+	"github.com/hectracore/SadiebotV2/internal/search"
+	"github.com/hectracore/SadiebotV2/plugins/autofilter"
+	"github.com/hectracore/SadiebotV2/plugins/delivery"
 )
 
 type stagingMockSender struct {
