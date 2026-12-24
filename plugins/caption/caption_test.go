@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/itsafxal/AutoFilter-Go/internal/caption"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/caption"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 type mockCaptionService struct {
