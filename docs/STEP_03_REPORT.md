@@ -2,7 +2,7 @@
 
 ## 1. Executive Summary
 
-This report documents the design, implementation, and verification of **Step 3: Media Delivery System** for `MYTGBOTZ`.
+This report documents the design, implementation, and verification of **Step 3: Media Delivery System** for `SearchBot`.
 
 The Media Delivery System provides a modular, reliable, and secure mechanism for looking up existing media records and delivering them to Telegram users using the official `gotgbot/v2` Bot API methods.
 - **Two-Tier Resolution**: Fast indexed lookup via the local SQLite cache (`SqlMediaRepository`) with automatic fallback to authoritative MongoDB collections (`MongoMediaRepository`).
@@ -14,7 +14,7 @@ The Media Delivery System provides a modular, reliable, and secure mechanism for
 
 ## 2. Legacy MongoDB Schema Verification
 
-Before writing delivery code, the legacy repository (`TGxCyberBot`) and current MYTGBOTZ database models were inspected.
+Before writing delivery code, the legacy repository (`TGxCyberBot`) and current SearchBot database models were inspected.
 
 ### Authoritative Media Collection (`Telegram-Document` in `CyberTG`)
 Inspected from `database/ia_filterdb.py` (lines 38–69, 161–171, 262–273, 440–467):
@@ -35,7 +35,7 @@ In `TGxCyberBot` (`plugins/commands.py:388-465` and `plugins/pm_filter.py:719-74
 3. Bot delivers media using `send_cached_media(chat_id, file_id, caption, protect_content)`.
 4. File unique IDs (`file_unique_id`) cannot be sent directly via Telegram API; only valid `file_id` references are deliverable.
 
-In `MYTGBOTZ`, this resolution pattern is fully matched and translated to Go with typed models, context deadlines, and native `gotgbot/v2` send methods.
+In `SearchBot`, this resolution pattern is fully matched and translated to Go with typed models, context deadlines, and native `gotgbot/v2` send methods.
 
 ---
 
@@ -75,22 +75,22 @@ The delivery service (`internal/delivery/service.go`) normalizes `file_type` (ca
 
 | Path | Action | Description |
 | :--- | :--- | :--- |
-| [`internal/delivery/types.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/delivery/types.go) | **Added** | `MediaDetails`, `DeliveryOptions`, and `DeliveryResult` structs. |
-| [`internal/delivery/errors.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/delivery/errors.go) | **Added** | Typed delivery errors (`ErrMediaNotFound`, `ErrUserBanned`, `ErrRateLimited`, etc.). |
-| [`internal/delivery/sender.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/delivery/sender.go) | **Added** | `TelegramSender` interface abstracting Telegram Bot API media send methods. |
-| [`internal/delivery/dedup.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/delivery/dedup.go) | **Added** | Thread-safe `InFlightTracker` for concurrent delivery deduplication. |
-| [`internal/delivery/service.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/delivery/service.go) | **Added** | `MediaDeliveryService` implementation with resolution, validation, dispatching, and error handling. |
-| [`internal/delivery/service_test.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/delivery/service_test.go) | **Added** | 13 unit test suites covering all required delivery failure and success scenarios. |
-| [`plugins/delivery/delivery.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/plugins/delivery/delivery.go) | **Added** | `/getfile` command handler and `file#` / `checksub#` callback query handlers. |
-| [`plugins/delivery/delivery_test.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/plugins/delivery/delivery_test.go) | **Added** | Unit tests for delivery plugin commands and callback metadata. |
-| [`internal/database/mongodb/repository.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/database/mongodb/repository.go) | **Modified** | Added `GetGroup(ctx, id)` query method to `GroupRepository`. |
-| [`internal/plugins/plugin.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/plugins/plugin.go) | **Modified** | Added `Delivery` service to `AppContext`, and `CallbackPlugin` / `CallbackDefinition` interfaces. |
-| [`internal/plugins/registry.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/plugins/registry.go) | **Modified** | Added support for registering `CallbackPlugin` handlers into `ext.Dispatcher`. |
-| [`internal/app/app.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/internal/app/app.go) | **Modified** | Initialized `DeliveryService`, attached to `AppContext`, and injected `BotService.Bot()` upon `InitBot()`. |
-| [`plugins/start/start.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/plugins/start/start.go) | **Modified** | Integrated media delivery for deep-link payloads (`file_<id>`, `filep_<id>`). |
-| [`cmd/bot/main.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/cmd/bot/main.go) | **Modified** | Registered `delivery.New(application.AppContext)` in core plugin registration. |
-| [`tests/integration_test.go`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/tests/integration_test.go) | **Modified** | Added `TestIntegration_MediaDeliveryWorkflow` end-to-end integration test. |
-| [`README.md`](file:///c:/Users/Afsal/Desktop/Sargamify/MYTGBOTZ/README.md) | **Modified** | Documented media delivery architecture, send methods, access control, and entry points. |
+| [`internal/delivery/types.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/delivery/types.go) | **Added** | `MediaDetails`, `DeliveryOptions`, and `DeliveryResult` structs. |
+| [`internal/delivery/errors.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/delivery/errors.go) | **Added** | Typed delivery errors (`ErrMediaNotFound`, `ErrUserBanned`, `ErrRateLimited`, etc.). |
+| [`internal/delivery/sender.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/delivery/sender.go) | **Added** | `TelegramSender` interface abstracting Telegram Bot API media send methods. |
+| [`internal/delivery/dedup.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/delivery/dedup.go) | **Added** | Thread-safe `InFlightTracker` for concurrent delivery deduplication. |
+| [`internal/delivery/service.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/delivery/service.go) | **Added** | `MediaDeliveryService` implementation with resolution, validation, dispatching, and error handling. |
+| [`internal/delivery/service_test.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/delivery/service_test.go) | **Added** | 13 unit test suites covering all required delivery failure and success scenarios. |
+| [`plugins/delivery/delivery.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/plugins/delivery/delivery.go) | **Added** | `/getfile` command handler and `file#` / `checksub#` callback query handlers. |
+| [`plugins/delivery/delivery_test.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/plugins/delivery/delivery_test.go) | **Added** | Unit tests for delivery plugin commands and callback metadata. |
+| [`internal/database/mongodb/repository.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/database/mongodb/repository.go) | **Modified** | Added `GetGroup(ctx, id)` query method to `GroupRepository`. |
+| [`internal/plugins/plugin.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/plugins/plugin.go) | **Modified** | Added `Delivery` service to `AppContext`, and `CallbackPlugin` / `CallbackDefinition` interfaces. |
+| [`internal/plugins/registry.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/plugins/registry.go) | **Modified** | Added support for registering `CallbackPlugin` handlers into `ext.Dispatcher`. |
+| [`internal/app/app.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/internal/app/app.go) | **Modified** | Initialized `DeliveryService`, attached to `AppContext`, and injected `BotService.Bot()` upon `InitBot()`. |
+| [`plugins/start/start.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/plugins/start/start.go) | **Modified** | Integrated media delivery for deep-link payloads (`file_<id>`, `filep_<id>`). |
+| [`cmd/bot/main.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/cmd/bot/main.go) | **Modified** | Registered `delivery.New(application.AppContext)` in core plugin registration. |
+| [`tests/integration_test.go`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/tests/integration_test.go) | **Modified** | Added `TestIntegration_MediaDeliveryWorkflow` end-to-end integration test. |
+| [`README.md`](file:///c:/Users/muzxfir/Desktop/Sargamify/SearchBot/README.md) | **Modified** | Documented media delivery architecture, send methods, access control, and entry points. |
 
 ---
 
@@ -114,24 +114,24 @@ Status: PASS
 ```
 Command: go test -count=1 ./...
 Output:
-?   	github.com/itsafxal/MYTGBOTZ/cmd/bot	[no test files]
-ok  	github.com/itsafxal/MYTGBOTZ/internal/app	7.009s
-ok  	github.com/itsafxal/MYTGBOTZ/internal/commands	0.770s
-ok  	github.com/itsafxal/MYTGBOTZ/internal/config	0.730s
-ok  	github.com/itsafxal/MYTGBOTZ/internal/database	7.308s
-ok  	github.com/itsafxal/MYTGBOTZ/internal/database/mongodb	5.707s
-ok  	github.com/itsafxal/MYTGBOTZ/internal/database/sql	7.002s
-ok  	github.com/itsafxal/MYTGBOTZ/internal/delivery	7.653s
-ok  	github.com/itsafxal/MYTGBOTZ/internal/logging	1.038s
-ok  	github.com/itsafxal/MYTGBOTZ/internal/plugins	6.318s
-?   	github.com/itsafxal/MYTGBOTZ/internal/telegram	[no test files]
-ok  	github.com/itsafxal/MYTGBOTZ/plugins/cmds	6.869s
-ok  	github.com/itsafxal/MYTGBOTZ/plugins/delivery	6.645s
-ok  	github.com/itsafxal/MYTGBOTZ/plugins/id	7.618s
-ok  	github.com/itsafxal/MYTGBOTZ/plugins/info	7.555s
-ok  	github.com/itsafxal/MYTGBOTZ/plugins/ping	6.554s
-ok  	github.com/itsafxal/MYTGBOTZ/plugins/start	6.811s
-ok  	github.com/itsafxal/MYTGBOTZ/tests	4.837s
+?   	github.com/hectracore/SearchBot/cmd/bot	[no test files]
+ok  	github.com/hectracore/SearchBot/internal/app	7.009s
+ok  	github.com/hectracore/SearchBot/internal/commands	0.770s
+ok  	github.com/hectracore/SearchBot/internal/config	0.730s
+ok  	github.com/hectracore/SearchBot/internal/database	7.308s
+ok  	github.com/hectracore/SearchBot/internal/database/mongodb	5.707s
+ok  	github.com/hectracore/SearchBot/internal/database/sql	7.002s
+ok  	github.com/hectracore/SearchBot/internal/delivery	7.653s
+ok  	github.com/hectracore/SearchBot/internal/logging	1.038s
+ok  	github.com/hectracore/SearchBot/internal/plugins	6.318s
+?   	github.com/hectracore/SearchBot/internal/telegram	[no test files]
+ok  	github.com/hectracore/SearchBot/plugins/cmds	6.869s
+ok  	github.com/hectracore/SearchBot/plugins/delivery	6.645s
+ok  	github.com/hectracore/SearchBot/plugins/id	7.618s
+ok  	github.com/hectracore/SearchBot/plugins/info	7.555s
+ok  	github.com/hectracore/SearchBot/plugins/ping	6.554s
+ok  	github.com/hectracore/SearchBot/plugins/start	6.811s
+ok  	github.com/hectracore/SearchBot/tests	4.837s
 
 Result: 18 packages evaluated, 100% PASS across all unit and integration test suites.
 Status: PASS
