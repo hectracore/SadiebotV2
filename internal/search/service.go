@@ -11,7 +11,7 @@ import (
 	"unicode"
 
 	"github.com/hectracore/SadiebotV2/internal/cache"
-	"github.com/itsafxal/AutoFilter-Go/internal/database"
+	"github.com/hectracore/SadiebotV2/internal/database"
 	appsql "github.com/hectracore/SadiebotV2/internal/database/sql"
 	"golang.org/x/sync/singleflight"
 )
