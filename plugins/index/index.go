@@ -14,10 +14,10 @@ import (
 	"time"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
-	"github.com/itsafxal/AutoFilter-Go/internal/database/mongodb"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
-	"github.com/itsafxal/AutoFilter-Go/plugins/channel"
+	"github.com/hectracore/SadiebotV2/internal/config"
+	"github.com/hectracore/SadiebotV2/internal/database/mongodb"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
+	"github.com/hectracore/SadiebotV2/plugins/channel"
 )
 
 var linkRegex = regexp.MustCompile(`(?:https?://)?(?:t\.me|telegram\.me|telegram\.dog)/(?:c/)?([a-zA-Z0-9_]+)/(\d+)`)
