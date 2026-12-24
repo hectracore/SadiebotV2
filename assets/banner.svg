@@ -129,7 +129,7 @@
     </g>
 
     <!-- Main Title -->
-    <text x="0" y="142" class="title-text" fill="url(#textGrad)" filter="url(#softGlow)">AutoFilter-Go</text>
+    <text x="0" y="142" class="title-text" fill="url(#textGrad)" filter="url(#softGlow)">SadiesinkV2</text>
 
     <!-- Subtitle -->
     <text x="0" y="180" class="subtitle-text">High-Performance Telegram MTProto Media Indexer &amp; Search Engine</text>
