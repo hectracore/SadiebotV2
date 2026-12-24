@@ -6,10 +6,10 @@ import (
 	"strings"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/commands"
-	"github.com/itsafxal/AutoFilter-Go/internal/delivery"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
-	"github.com/itsafxal/AutoFilter-Go/internal/search"
+	"github.com/hectracore/SadiebotV2/internal/commands"
+	"github.com/hectracore/SadiebotV2/internal/delivery"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/search"
 )
 
 // Plugin implements the /latest and /request user commands.
