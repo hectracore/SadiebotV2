@@ -10,9 +10,9 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/itsafxal/AutoFilter-Go/internal/cache"
+	"github.com/hectracore/SadiebotV2/internal/cache"
 	"github.com/itsafxal/AutoFilter-Go/internal/database"
-	appsql "github.com/itsafxal/AutoFilter-Go/internal/database/sql"
+	appsql "github.com/hectracore/SadiebotV2/internal/database/sql"
 	"golang.org/x/sync/singleflight"
 )
 
