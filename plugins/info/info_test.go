@@ -6,16 +6,16 @@ import (
 	"time"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/config"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 func TestFormatUserInfoCard_StandardUser(t *testing.T) {
 	user := &telegram.UserObj{
 		ID:        123456789,
-		FirstName: "John",
-		LastName:  "Doe",
-		Username:  "johndoe",
+		FirstName: "Muhammed",
+		LastName:  "Aslaan",
+		Username:  "Muhammed Aslaan",
 		Bot:       false,
 		Premium:   true,
 		Verified:  true,
@@ -36,10 +36,10 @@ func TestFormatUserInfoCard_StandardUser(t *testing.T) {
 
 	expectedStrings := []string{
 		"👤 <b>USER INFORMATION</b>",
-		"📝 <b>Name:</b> John Doe",
-		"✨ <b>Username:</b> @johndoe",
+		"📝 <b>Name:</b> Muhammed Aslaan",
+		"✨ <b>Username:</b> @trazinox",
 		"🆔 <b>User ID:</b> <code>123456789</code>",
-		"<a href=\"https://t.me/johndoe\">Open Profile</a>",
+		"<a href=\"https://t.me/trazinox\">Open Profile</a>",
 		"🤖 <b>Bot:</b> No",
 		"⭐ <b>Premium:</b> Yes",
 		"☑️ <b>Verified:</b> Yes",
@@ -102,8 +102,8 @@ func TestFormatUserInfoCard_GroupContext(t *testing.T) {
 
 	expectedGroupDetails := []string{
 		"👥 <b>GROUP CONTEXT</b>",
-		"💬 <b>Group ID:</b> <code>-1001234567890</code>",
-		"🏷️ <b>Group Title:</b> Movie Discussions &amp; Updates",
+		"💬 <b>Group ID:</b> <code>-1001184926254</code>",
+		"🏷️ <b>Group Title:</b> SR SUGGESTIONS",
 		"🎖️ <b>Membership Status:</b> Administrator",
 		"📅 <b>Group Joined:</b> 12 May 2025, 10:00 UTC",
 		"📨 <b>Replied Message ID:</b> <code>4321</code>",
