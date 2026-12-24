@@ -9,8 +9,8 @@ import (
 	"time"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/commands"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/commands"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 // Plugin implements the Bot Lifecycle, Group Welcome, and Admin Notification system.
@@ -212,7 +212,7 @@ func (p *Plugin) OnBotAdded(chatID int64, chatTitle string, chatUsername string,
 	}
 
 	botUsername := p.getBotUsername()
-	repoURL := "https://github.com/itsafxal/AutoFilter-Go"
+	repoURL := "https://github.com/hectracore/SadiebotV2"
 	enableWelcome := true
 	var deleteDelay time.Duration
 
@@ -570,7 +570,7 @@ func BuildGroupWelcomeKeyboard(botUsername string, repoURL string) *telegram.Rep
 	cleanBotUsername := strings.TrimPrefix(botUsername, "@")
 	openBotURL := fmt.Sprintf("https://t.me/%s?start=start", cleanBotUsername)
 	if repoURL == "" {
-		repoURL = "https://github.com/itsafxal/AutoFilter-Go"
+		repoURL = "https://github.com/hectracore/SadiebotV2"
 	}
 
 	return telegram.NewKeyboard().
