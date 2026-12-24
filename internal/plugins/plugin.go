@@ -6,17 +6,17 @@ import (
 	"time"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/autodelete"
-	"github.com/itsafxal/AutoFilter-Go/internal/batch"
-	"github.com/itsafxal/AutoFilter-Go/internal/broadcast"
-	"github.com/itsafxal/AutoFilter-Go/internal/caption"
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
-	"github.com/itsafxal/AutoFilter-Go/internal/database"
-	"github.com/itsafxal/AutoFilter-Go/internal/delivery"
-	"github.com/itsafxal/AutoFilter-Go/internal/gfilter"
-	"github.com/itsafxal/AutoFilter-Go/internal/search"
-	"github.com/itsafxal/AutoFilter-Go/internal/settings"
-	"github.com/itsafxal/AutoFilter-Go/internal/stream"
+	"github.com/hectracore/SadiebotV2/internal/autodelete"
+	"github.com/hectracore/SadiebotV2/internal/batch"
+	"github.com/hectracore/SadiebotV2/internal/broadcast"
+	"github.com/hectracore/SadiebotV2/internal/caption"
+	"github.com/hectracore/SadiebotV2/internal/config"
+	"github.com/hectracore/SadiebotV2/internal/database"
+	"github.com/hectracore/SadiebotV2/internal/delivery"
+	"github.com/hectracore/SadiebotV2/internal/gfilter"
+	"github.com/hectracore/SadiebotV2/internal/search"
+	"github.com/hectracore/SadiebotV2/internal/settings"
+	"github.com/hectracore/SadiebotV2/internal/stream"
 )
 
 // BatchService defines the Named Batch operations available across plugins.
