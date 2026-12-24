@@ -13,9 +13,9 @@ import (
 	"time"
 
 	"github.com/amarnathcjd/gogram/telegram"
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
-	"github.com/itsafxal/AutoFilter-Go/internal/database"
-	"github.com/itsafxal/AutoFilter-Go/internal/database/sql"
+	"github.com/hectracore/SadiebotV2/internal/config"
+	"github.com/hectracore/SadiebotV2/internal/database"
+	"github.com/hectracore/SadiebotV2/internal/database/sql"
 	"go.mongodb.org/mongo-driver/bson"
 )
 
