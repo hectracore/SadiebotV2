@@ -11,9 +11,9 @@ import (
 
 	"github.com/amarnathcjd/gogram/telegram"
 	"github.com/dustin/go-humanize"
-	"github.com/itsafxal/AutoFilter-Go/internal/config"
-	dbsql "github.com/itsafxal/AutoFilter-Go/internal/database/sql"
-	"github.com/itsafxal/AutoFilter-Go/internal/plugins"
+	"github.com/hectracore/SadiebotV2/internal/config"
+	dbsql "github.com/hectracore/SadiebotV2/internal/database/sql"
+	"github.com/hectracore/SadiebotV2/internal/plugins"
 )
 
 // OldBotService defines the contract for managing old bots running concurrently for user migration.
