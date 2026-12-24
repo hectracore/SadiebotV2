@@ -35,7 +35,7 @@ The migration preserves the existing architecture, MongoDB persistence layer, SQ
 
 ### Clean `go.mod` Dependencies:
 ```go
-module github.com/itsafxal/MYTGBOTZ
+module github.com/hectracore/SearchBot
 
 go 1.25.0
 
@@ -161,23 +161,23 @@ Clean: 0 issues found across all packages.
 
 ### 3. Unit & Integration Test Suite (`go test -count=1 ./...`)
 ```text
-ok  	github.com/itsafxal/MYTGBOTZ/cmd/bot            (cached)
-ok  	github.com/itsafxal/MYTGBOTZ/internal/app       5.994s  (PASS)
-ok  	github.com/itsafxal/MYTGBOTZ/internal/commands  0.134s  (PASS)
-ok  	github.com/itsafxal/MYTGBOTZ/internal/config    0.141s  (PASS)
-ok  	github.com/itsafxal/MYTGBOTZ/internal/database  2.247s  (PASS)
-ok  	github.com/itsafxal/MYTGBOTZ/internal/delivery  4.127s  (PASS)
-ok  	github.com/itsafxal/MYTGBOTZ/internal/logging   6.396s  (PASS)
-ok  	github.com/itsafxal/MYTGBOTZ/internal/plugins   3.903s  (PASS)
-ok  	github.com/itsafxal/MYTGBOTZ/internal/search    9.634s  (PASS)
-ok  	github.com/itsafxal/MYTGBOTZ/plugins/autofilter 5.491s  (PASS)
-ok  	github.com/itsafxal/MYTGBOTZ/plugins/cmds       3.731s  (PASS)
-ok  	github.com/itsafxal/MYTGBOTZ/plugins/delivery   3.671s  (PASS)
-ok  	github.com/itsafxal/MYTGBOTZ/plugins/id         3.420s  (PASS)
-ok  	github.com/itsafxal/MYTGBOTZ/plugins/info       2.559s  (PASS)
-ok  	github.com/itsafxal/MYTGBOTZ/plugins/ping       2.439s  (PASS)
-ok  	github.com/itsafxal/MYTGBOTZ/plugins/start      2.297s  (PASS)
-ok  	github.com/itsafxal/MYTGBOTZ/tests              2.844s  (PASS)
+ok  	github.com/hectracore/SearchBot/cmd/bot            (cached)
+ok  	github.com/hectracore/SearchBot/internal/app       5.994s  (PASS)
+ok  	github.com/hectracore/SearchBot/internal/commands  0.134s  (PASS)
+ok  	github.com/hectracore/SearchBot/internal/config    0.141s  (PASS)
+ok  	github.com/hectracore/SearchBot/internal/database  2.247s  (PASS)
+ok  	github.com/hectracore/SearchBot/internal/delivery  4.127s  (PASS)
+ok  	github.com/hectracore/SearchBot/internal/logging   6.396s  (PASS)
+ok  	github.com/hectracore/SearchBot/internal/plugins   3.903s  (PASS)
+ok  	github.com/hectracore/SearchBot/internal/search    9.634s  (PASS)
+ok  	github.com/hectracore/SearchBot/plugins/autofilter 5.491s  (PASS)
+ok  	github.com/hectracore/SearchBot/plugins/cmds       3.731s  (PASS)
+ok  	github.com/hectracore/SearchBot/plugins/delivery   3.671s  (PASS)
+ok  	github.com/hectracore/SearchBot/plugins/id         3.420s  (PASS)
+ok  	github.com/hectracore/SearchBot/plugins/info       2.559s  (PASS)
+ok  	github.com/hectracore/SearchBot/plugins/ping       2.439s  (PASS)
+ok  	github.com/hectracore/SearchBot/plugins/start      2.297s  (PASS)
+ok  	github.com/hectracore/SearchBot/tests              2.844s  (PASS)
 ```
 **Result**: 100% of tests passed across all packages.
 
